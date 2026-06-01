@@ -21,7 +21,7 @@ function SavedMovieGrid({ movies, emptyMessage }) {
         <div key={movie.id} className="saved-movie-card">
           <Link to={`/movies/${movie.id}`} className="saved-movie-link">
             <div className="saved-movie-poster">
-              <MoviePoster title={movie.title} posterUrl={movie.poster_url} />
+              <MoviePoster title={movie.title} />
             </div>
             <div className="saved-movie-info">
               <h3>{movie.title}</h3>

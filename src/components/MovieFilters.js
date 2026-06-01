@@ -1,11 +1,12 @@
 import React from "react";
 import "./MovieFilters.css";
 
-function MovieFilters({ filters, active, onChange, onClear }) {
+function MovieFilters({ filters, active, onChange, onClear, embedded = false }) {
   const hasActive = active.genre || active.language || active.industry;
 
   return (
-    <aside className="movie-filters">
+    <aside className={`movie-filters ${embedded ? "movie-filters--embedded" : ""}`}>
+      {!embedded && (
       <div className="filters-header">
         <h2>Filters</h2>
         {hasActive && (
@@ -14,6 +15,13 @@ function MovieFilters({ filters, active, onChange, onClear }) {
           </button>
         )}
       </div>
+      )}
+
+      {embedded && hasActive && (
+        <button type="button" className="filters-clear filters-clear--embedded" onClick={onClear}>
+          Clear all filters
+        </button>
+      )}
 
       <FilterGroup
         label="Industry"

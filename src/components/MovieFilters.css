@@ -127,9 +127,26 @@
   font-size: 0.7rem;
 }
 
-@media (max-width: 900px) {
-  .movie-filters {
-    position: static;
-    max-height: none;
-  }
+.movie-filters--embedded {
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  position: static;
+  max-height: none;
+  animation: none;
+  background: transparent;
+}
+
+.filters-clear--embedded {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 1rem;
+  padding: 0.5rem 0;
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
 }

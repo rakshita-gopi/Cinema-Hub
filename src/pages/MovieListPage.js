@@ -15,6 +15,11 @@ function MovieListPage() {
   const [activeFilters, setActiveFilters] = useState({ genre: "", language: "", industry: "" });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [filtersOpen, setFiltersOpen] = useState(false);
+
+  const activeFilterCount = [activeFilters.genre, activeFilters.language, activeFilters.industry].filter(
+    Boolean
+  ).length;
 
   useEffect(() => {
     const timer = setTimeout(() => setDebouncedSearch(search), 300);
@@ -24,6 +29,22 @@ function MovieListPage() {
   useEffect(() => {
     api.getFilters().then(({ data }) => setFilters(data)).catch(() => {});
   }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = filtersOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [filtersOpen]);
+
+  useEffect(() => {
+    if (!filtersOpen) return undefined;
+    function onKeyDown(e) {
+      if (e.key === "Escape") setFiltersOpen(false);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [filtersOpen]);
 
   const fetchMovies = useCallback(async () => {
     setLoading(true);
@@ -54,15 +75,35 @@ function MovieListPage() {
     setSearch("");
   }
 
+  function closeFilters() {
+    setFiltersOpen(false);
+  }
+
   return (
     <Layout>
       <div className="movie-list-page">
         <header className="list-header">
-          <div>
-            <h1 className="list-title">Discover Movies</h1>
-            <p className="list-subtitle">
-              {loading ? "Searching..." : `${movies.length} films found`}
-            </p>
+          <div className="list-header-top">
+            <div>
+              <h1 className="list-title">Discover Movies</h1>
+              <p className="list-subtitle">
+                {loading ? "Searching..." : `${movies.length} films found`}
+              </p>
+            </div>
+            <button
+              type="button"
+              className="filters-toggle-btn"
+              onClick={() => setFiltersOpen(true)}
+              aria-expanded={filtersOpen}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M4 6h16M6 12h12M10 18h4" />
+              </svg>
+              Filters
+              {activeFilterCount > 0 && (
+                <span className="filters-toggle-badge">{activeFilterCount}</span>
+              )}
+            </button>
           </div>
           <div className="search-wrap">
             <span className="search-icon" aria-hidden="true">🔍</span>
@@ -76,13 +117,45 @@ function MovieListPage() {
           </div>
         </header>
 
-        <div className="list-layout">
-          <MovieFilters
-            filters={filters}
-            active={activeFilters}
-            onChange={handleFilterChange}
-            onClear={clearFilters}
+        {filtersOpen && (
+          <div
+            className="filters-backdrop"
+            onClick={closeFilters}
+            onKeyDown={(e) => e.key === "Escape" && closeFilters()}
+            role="presentation"
           />
+        )}
+
+        <aside className={`filters-drawer ${filtersOpen ? "open" : ""}`} aria-hidden={!filtersOpen}>
+          <div className="filters-drawer-header">
+            <h2>Filters</h2>
+            <button type="button" className="filters-drawer-close" onClick={closeFilters} aria-label="Close filters">
+              ×
+            </button>
+          </div>
+          <div className="filters-drawer-body">
+            <MovieFilters
+              filters={filters}
+              active={activeFilters}
+              onChange={handleFilterChange}
+              onClear={clearFilters}
+              embedded
+            />
+          </div>
+          <button type="button" className="btn-primary filters-apply-btn" onClick={closeFilters}>
+            Show results
+          </button>
+        </aside>
+
+        <div className="list-layout">
+          <div className="filters-sidebar-desktop">
+            <MovieFilters
+              filters={filters}
+              active={activeFilters}
+              onChange={handleFilterChange}
+              onClear={clearFilters}
+            />
+          </div>
 
           <div className="list-results">
             {loading && (
@@ -113,7 +186,7 @@ function MovieListPage() {
                   >
                     <div className="movie-card-poster">
                       <MovieListActions movieId={movie.id} compact />
-                      <MoviePoster title={movie.title} posterUrl={movie.poster_url} />
+                      <MoviePoster title={movie.title} />
                       <div className="movie-rating-badge">
                         <StarRating rating={movie.box_office_rating ?? movie.vote_average} size="sm" showValue={false} label="" />
                       </div>

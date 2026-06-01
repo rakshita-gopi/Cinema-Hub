@@ -31,12 +31,16 @@ export function formatRating(voteAverage) {
   return `${Number(voteAverage).toFixed(1)}/10`;
 }
 
-export function getMovieGradient(title) {
+/** Subtle per-title hue for classy letter covers (theme handles colors in CSS). */
+export function getMovieCoverStyle(title) {
   let hash = 0;
   for (let i = 0; i < (title || "").length; i++) {
     hash = title.charCodeAt(i) + ((hash << 5) - hash);
   }
-  const hue1 = Math.abs(hash % 360);
-  const hue2 = (hue1 + 40) % 360;
-  return `linear-gradient(135deg, hsl(${hue1}, 65%, 45%) 0%, hsl(${hue2}, 70%, 25%) 100%)`;
+  const hue = Math.abs(hash % 360);
+  return { "--cover-hue": String(hue) };
+}
+
+export function getMovieGradient(title) {
+  return getMovieCoverStyle(title);
 }

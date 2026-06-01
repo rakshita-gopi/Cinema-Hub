@@ -1,16 +1,9 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import AnimatedLogo from "../components/AnimatedLogo";
-import { api } from "../utils/api";
 import "./LandingPage.css";
 
 function LandingPage() {
-  const [avgRating, setAvgRating] = useState("—");
-
-  useEffect(() => {
-    api.getAverageRating().then(({ data }) => setAvgRating(data.average)).catch(() => {});
-  }, []);
-
   return (
     <div className="landing">
       <div className="landing-video-wrap">
@@ -48,8 +41,8 @@ function LandingPage() {
           <span className="gradient-text">movie universe</span>
         </h1>
         <p className="hero-subtitle animate-fade-up delay-3">
-          Browse hundreds of films with real box office ratings, rich details, and stories —
-          all in a beautifully crafted experience.
+          Browse films from Hollywood to Kollywood — search, filter, save favorites,
+          and build your watchlist in one beautiful place.
         </p>
         <div className="hero-cta animate-fade-up delay-4">
           <Link to="/signup" className="btn-primary btn-lg">
@@ -66,8 +59,8 @@ function LandingPage() {
           </div>
           <div className="stat-divider" />
           <div className="stat">
-            <strong>{avgRating}</strong>
-            <span>Box office avg</span>
+            <strong>10+</strong>
+            <span>Languages</span>
           </div>
           <div className="stat-divider" />
           <div className="stat">
@@ -92,8 +85,8 @@ function LandingPage() {
           </div>
           <div className="feature-card">
             <div className="feature-icon">⚡</div>
-            <h3>Live Box Office Ratings</h3>
-            <p>Real audience scores from cinema databases, updated across the catalog.</p>
+            <h3>Smart Discovery</h3>
+            <p>Search by language, industry, or genre — Tamil, Bollywood, Hollywood, and more.</p>
           </div>
         </div>
       </section>

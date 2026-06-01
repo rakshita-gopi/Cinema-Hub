@@ -4,7 +4,7 @@ import Layout from "../components/Layout";
 import { StarRating, MoviePoster, VideoPreview } from "../components/StarRating";
 import MovieListActions from "../components/MovieListActions";
 import { api } from "../utils/api";
-import { formatReleaseDate, formatRuntime, getMovieGradient } from "../utils/formatters";
+import { formatReleaseDate, formatRuntime, getMovieCoverStyle } from "../utils/formatters";
 import "./MovieDetailPage.css";
 
 const FIELD_LABELS = {
@@ -16,7 +16,7 @@ const FIELD_LABELS = {
   release_date: "Release Date",
   runtime: "Runtime",
   status: "Status",
-  vote_average: "Box Office Rating",
+  vote_average: "Rating",
   vote_count: "Vote Count",
   language: "Language",
   industry: "Industry",
@@ -55,9 +55,7 @@ function MovieDetailPage() {
     return value != null ? String(value) : "—";
   }
 
-  const heroStyle = movie?.backdrop_url
-    ? { backgroundImage: `url(${movie.backdrop_url})` }
-    : { background: getMovieGradient(movie?.title) };
+  const coverStyle = getMovieCoverStyle(movie?.title);
 
   return (
     <Layout>
@@ -75,11 +73,11 @@ function MovieDetailPage() {
 
         {!loading && !error && movie && (
           <article className="detail-content animate-detail-in">
-            <div className="detail-hero" style={heroStyle}>
+            <div className="detail-hero" style={coverStyle}>
               <div className="detail-hero-overlay" />
               <div className="detail-hero-inner">
                 <div className="detail-poster-wrap">
-                  <MoviePoster title={movie.title} posterUrl={movie.poster_url} className="detail-poster" />
+                  <MoviePoster title={movie.title} className="detail-poster" />
                 </div>
                 <div className="detail-hero-content">
                   <span className="detail-status">{movie.status}</span>

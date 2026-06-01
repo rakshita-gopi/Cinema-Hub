@@ -1,8 +1,8 @@
 import React from "react";
-import { getMovieGradient } from "../utils/formatters";
+import { getMovieCoverStyle } from "../utils/formatters";
 import "./StarRating.css";
 
-export function StarRating({ rating, size = "md", showValue = true, label = "Box Office" }) {
+export function StarRating({ rating, size = "md", showValue = true, label = "" }) {
   const score = Math.max(0, Math.min(10, Number(rating) || 0));
   const stars = 5;
   const filled = score / 2;
@@ -28,26 +28,20 @@ export function StarRating({ rating, size = "md", showValue = true, label = "Box
   );
 }
 
-export function MoviePoster({ title, posterUrl, className = "" }) {
-  const [error, setError] = React.useState(false);
-  const gradient = getMovieGradient(title);
-
-  if (!posterUrl || error) {
-    return (
-      <div className={`movie-poster-fallback ${className}`} style={{ background: gradient }}>
-        <span>{(title || "?").charAt(0)}</span>
-      </div>
-    );
-  }
+export function MoviePoster({ title, className = "" }) {
+  const coverStyle = getMovieCoverStyle(title);
+  const letter = (title || "?").charAt(0).toUpperCase();
 
   return (
-    <img
-      src={posterUrl}
-      alt={`${title} poster`}
-      className={`movie-poster-img ${className}`}
-      onError={() => setError(true)}
-      loading="lazy"
-    />
+    <div
+      className={`movie-poster-fallback ${className}`}
+      style={coverStyle}
+      aria-label={`${title} cover`}
+    >
+      <span className="poster-letter" aria-hidden="true">
+        {letter}
+      </span>
+    </div>
   );
 }
 

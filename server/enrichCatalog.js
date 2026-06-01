@@ -35,8 +35,8 @@ function applyMedia(movie) {
   if (!enriched.backdrop_url && enriched.backdrop_path) {
     enriched.backdrop_url = `${TMDB_BASE}/w1280${enriched.backdrop_path}`;
   }
-  if (!enriched.poster_url && enriched.title) {
-    enriched.poster_url = `https://placehold.co/400x600/1a1a2e/e94560?font=inter&text=${encodeURIComponent(enriched.title.slice(0, 20))}`;
+  if (!enriched.backdrop_url && enriched.backdrop_path) {
+    enriched.backdrop_url = `${TMDB_BASE}/w1280${enriched.backdrop_path}`;
   }
 
   const verifiedRating = boxOfficeRatings[movie.id];
