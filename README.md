@@ -61,3 +61,29 @@ As it stands, the server listens for requests to `/api`; to get this working in 
 [create-react-app]: https://create-react-app.dev
 [Express]: https://expressjs.com/
 [`http-proxy-middleware`]: https://github.com/chimurai/http-proxy-middleware
+
+
+# Cinema Hub
+
+## Installation
+
+```bash
+npm install
+npm start
+```
+
+## Features
+
+- Movie listing page
+- Movie details page
+- Responsive design
+- Search functionality
+- Sorting
+- Favorites
+- Dark mode
+
+## Tech Stack
+
+- React
+- Node.js
+- Express
