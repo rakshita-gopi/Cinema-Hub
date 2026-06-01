@@ -1,0 +1,70 @@
+.saved-movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.saved-movie-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.saved-movie-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px var(--card-shadow);
+}
+
+.saved-movie-link {
+  text-decoration: none;
+  color: inherit;
+  flex: 1;
+}
+
+.saved-movie-poster {
+  height: 200px;
+  overflow: hidden;
+}
+
+.saved-movie-info {
+  padding: 0.75rem;
+}
+
+.saved-movie-info h3 {
+  font-size: 0.9rem;
+  margin: 0 0 0.5rem;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.saved-movie-card .movie-list-actions {
+  padding: 0 0.75rem 0.75rem;
+  justify-content: center;
+}
+
+.saved-empty {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+
+.saved-empty span {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.saved-empty p {
+  margin: 0;
+  font-size: 0.95rem;
+}

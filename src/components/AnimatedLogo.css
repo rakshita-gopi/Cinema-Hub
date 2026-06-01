@@ -1,0 +1,129 @@
+.animated-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo-clapper {
+  position: relative;
+  width: 80px;
+  height: 72px;
+  animation: logoFloat 3s ease-in-out infinite;
+}
+
+.animated-logo--sm .logo-clapper {
+  width: 48px;
+  height: 44px;
+}
+
+.animated-logo--hero .logo-clapper {
+  width: 120px;
+  height: 108px;
+}
+
+.clapper-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 38%;
+  background: #1a1a2e;
+  border-radius: 6px 6px 0 0;
+  display: flex;
+  overflow: hidden;
+  transform-origin: bottom center;
+  animation: clapperSnap 2.5s ease-in-out infinite;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  z-index: 2;
+}
+
+.animated-logo--hero .clapper-top {
+  border-radius: 8px 8px 0 0;
+}
+
+.stripe {
+  flex: 1;
+  background: #fff;
+}
+
+.stripe:nth-child(odd) {
+  background: #1a1a2e;
+}
+
+.clapper-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 62%;
+  background: linear-gradient(145deg, #e50914, #b20710);
+  border-radius: 0 0 8px 8px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px rgba(229, 9, 20, 0.4);
+}
+
+.logo-glow {
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(circle, rgba(229, 9, 20, 0.35) 0%, transparent 70%);
+  animation: glowPulse 2.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.logo-text {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #fff 0%, rgba(255, 255, 255, 0.75) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: textShimmer 3s ease-in-out infinite;
+}
+
+.animated-logo--hero .logo-text {
+  font-size: 2rem;
+}
+
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes clapperSnap {
+  0%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(-18deg); }
+  30% { transform: rotate(2deg); }
+  45% { transform: rotate(0deg); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes textShimmer {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+
+.landing-hero-logo {
+  margin-bottom: 1.5rem;
+}
+
+.landing-nav .animated-logo {
+  flex-direction: row;
+  gap: 0.65rem;
+}
+
+.landing-nav .logo-clapper {
+  width: 36px;
+  height: 32px;
+}
+
+.landing-nav .logo-text {
+  font-size: 1.4rem;
+  -webkit-text-fill-color: #fff;
+  color: #fff;
+}

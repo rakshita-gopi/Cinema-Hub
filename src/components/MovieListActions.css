@@ -1,0 +1,96 @@
+.movie-list-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.movie-list-actions.compact {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+}
+
+.list-action-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+  line-height: 1;
+}
+
+.list-action-btn:hover:not(:disabled) {
+  transform: scale(1.1);
+  border-color: var(--accent);
+}
+
+.list-action-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.list-action-btn.watchlist.active {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.list-action-btn.favorite {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.list-action-btn.favorite.active {
+  background: #e50914;
+  border-color: #e50914;
+  color: #fff;
+  animation: heartPop 0.35s ease;
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+.movie-detail-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.movie-detail-actions .list-action-btn {
+  width: auto;
+  height: auto;
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  gap: 0.35rem;
+}
+
+.movie-detail-actions .list-action-btn.watchlist::after {
+  content: " Watchlist";
+  font-weight: 600;
+}
+
+.movie-detail-actions .list-action-btn.favorite::after {
+  content: " Favorite";
+  font-weight: 600;
+}
+
+.movie-detail-actions .list-action-btn.watchlist.active::after {
+  content: " In Watchlist";
+}
+
+.movie-detail-actions .list-action-btn.favorite.active::after {
+  content: " Favorited";
+}
